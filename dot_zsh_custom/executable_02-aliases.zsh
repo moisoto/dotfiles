@@ -4,6 +4,7 @@ alias fp='fzf --preview "bat --style=numbers --color=always --line-range=:500 {}
 alias more="less -M -X -R"
 alias wadd="wd add"
 alias wls="wd list"
+alias wsh="wishlist"
 alias lst="ls -lrt"
 alias lzt="eza -l --header --icons --git --group-directories-first --sort=modified --color=always --tree --level=3"
 alias lz="eza  -l --header --icons --git --group-directories-first --sort=modified --color=always"
