@@ -317,6 +317,15 @@ function md2csv() {
   fi
 }
 
+function stripnonascii() {
+    if [[ -z "${1:-}" ]]; then
+        echo "Usage: stripnonascii <file> [encoding]" >&2
+        return 1
+    fi
+
+    iconv -c -f "${2:-UTF-8}" -t ASCII "$1"
+}
+
 function brewserv() {
   local services service pid rv
   services=$(brew services list)
