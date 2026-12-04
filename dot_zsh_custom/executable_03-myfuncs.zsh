@@ -373,3 +373,24 @@ brewtree() {
         fi
     done
 }
+
+function ls-cust-funcs() {
+  local fn
+
+  zmodload zsh/parameter
+
+  {
+    echo "| Function Name                  | Defined In                          |"
+    echo "|--------------------------------|-------------------------------------|"
+
+    for fn in ${(ok)functions_source}; do
+      if [[ ${functions_source[$fn]} == "$HOME/.zsh_custom/"* ]]; then
+        printf "| %-30s | %-35s |\n" "$fn" "${functions_source[$fn]/#$HOME/~}"
+      fi
+    done | sort -t '|' -k3,3 -k2,2
+  } | if command -v glow >/dev/null 2>&1; then
+    command glow -w0 -
+  else
+    cat
+  fi
+}
