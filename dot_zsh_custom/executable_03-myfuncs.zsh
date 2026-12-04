@@ -317,7 +317,7 @@ function md2csv() {
   fi
 }
 
-function stripnonascii() {
+function strip-unicode() {
     if [[ -z "${1:-}" ]]; then
         echo "Usage: stripnonascii <file> [encoding]" >&2
         return 1
