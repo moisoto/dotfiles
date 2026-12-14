@@ -112,6 +112,11 @@ nnoremap <C-k> <C-w>k
 nnoremap <C-l> <C-w>l
 nnoremap <leader><Tab> <C-w>w
 
+" --- Horizontal scrolling by half a screen ---
+" --- Use Alt + Left or Right ---
+nnoremap <M-Left>  zH
+nnoremap <M-Right> zL
+
 " --- fzf.vim Remaps ---
 nnoremap <leader>b <Cmd>Buffers<CR>
 nnoremap <leader>f <Cmd>Files<CR>
@@ -170,7 +175,7 @@ let g:fzf_colors =
 "===
 function! ShouldRunFiles() abort
   " Don't run if files were passed
-  if argc() > 0
+  if argc() > 0 || index(v:argv, '-') >= 0
     return 0
   endif
 
